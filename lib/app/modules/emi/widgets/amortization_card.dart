@@ -12,21 +12,25 @@ class AmortizationCard extends GetView<EmiController> {
 
   @override
   Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
     return Obx(() {
       final result = controller.result.value;
       if (result == null) return const SizedBox.shrink();
 
-      final theme = Theme.of(context);
-      return Container(
+      return DecoratedBox(
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: AppColors.border),
         ),
-        clipBehavior: Clip.antiAlias,
-        child: Theme(
-          data: theme.copyWith(dividerColor: Colors.transparent),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
           child: ExpansionTile(
+            // Remembers open/closed in PageStorage, so the schedule stays
+            // open after the card is hidden by invalid input and comes back.
+            key: const PageStorageKey('amortizationSchedule'),
+            shape: const Border(),
+            collapsedShape: const Border(),
             tilePadding: const EdgeInsets.symmetric(
               horizontal: 24,
               vertical: 6,
@@ -34,15 +38,11 @@ class AmortizationCard extends GetView<EmiController> {
             childrenPadding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
             title: Text(
               'Year-wise repayment schedule',
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
             ),
             subtitle: Text(
               'See how each year splits between principal and interest',
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: AppColors.textSecondary,
-              ),
+              style: text.bodySmall?.copyWith(color: AppColors.textSecondary),
             ),
             children: [_ScheduleTable(rows: result.schedule)],
           ),
@@ -105,17 +105,17 @@ class _ScheduleTable extends StatelessWidget {
         for (final (i, r) in rows.indexed)
           TableRow(
             decoration: BoxDecoration(
-              color: i.isOdd ? const Color(0xFFF8FAFC) : null,
+              color: i.isOdd ? AppColors.surfaceMuted : null,
             ),
             children: [
               c('${r.year}', cell, align: TextAlign.left),
               c(
                 AppFormatters.currency(r.principalPaid),
-                cell?.copyWith(color: AppColors.primary),
+                cell?.copyWith(color: AppColors.principalOnLight),
               ),
               c(
                 AppFormatters.currency(r.interestPaid),
-                cell?.copyWith(color: const Color(0xFF0D9488)),
+                cell?.copyWith(color: AppColors.interestOnLight),
               ),
               c(AppFormatters.currency(r.closingBalance), cell),
             ],

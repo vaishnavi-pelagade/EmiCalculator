@@ -35,6 +35,10 @@ class EmiController extends GetxController {
   /// `null` while any input is invalid.
   final result = Rxn<EmiResult>();
 
+  /// Inputs behind the current [result]. Slider drags fire many times per
+  /// second but snap to steps, so most ticks change nothing.
+  ({double amount, double rate, int months})? _lastInputs;
+
   bool get isYears => tenureUnit.value == TenureUnit.years;
 
   bool get hasErrors =>
@@ -188,6 +192,13 @@ class EmiController extends GetxController {
       result.value = null;
       return;
     }
+    final inputs = (
+      amount: amount.value,
+      rate: rate.value,
+      months: tenureMonths.value,
+    );
+    if (inputs == _lastInputs && result.value != null) return;
+    _lastInputs = inputs;
     result.value = _service.calculate(
       principal: amount.value,
       annualRatePercent: rate.value,

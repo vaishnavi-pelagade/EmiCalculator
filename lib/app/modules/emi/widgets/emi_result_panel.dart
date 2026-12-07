@@ -30,11 +30,7 @@ class EmiResultPanel extends GetView<EmiController> {
           duration: const Duration(milliseconds: 250),
           child: result == null
               ? const _InvalidState(key: ValueKey('invalid'))
-              : _ResultContent(
-                  key: const ValueKey('result'),
-                  result: result,
-                  rate: controller.rate.value,
-                ),
+              : _ResultContent(key: const ValueKey('result'), result: result),
         );
       }),
     );
@@ -42,10 +38,9 @@ class EmiResultPanel extends GetView<EmiController> {
 }
 
 class _ResultContent extends StatelessWidget {
-  const _ResultContent({super.key, required this.result, required this.rate});
+  const _ResultContent({super.key, required this.result});
 
   final EmiResult result;
-  final double rate;
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +76,7 @@ class _ResultContent extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           'for $months ${months == 1 ? 'month' : 'months'} at '
-          '${AppFormatters.trimDecimal(rate)}% p.a.',
+          '${AppFormatters.trimDecimal(result.annualRatePercent)}% p.a.',
           style: text.bodyMedium?.copyWith(color: AppColors.panelMuted),
         ),
         const SizedBox(height: 28),

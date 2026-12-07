@@ -12,6 +12,16 @@ import 'tenure_unit_toggle.dart';
 class LoanInputsPanel extends GetView<EmiController> {
   const LoanInputsPanel({super.key});
 
+  static final _amountFormatters = [IndianAmountInputFormatter()];
+  static final _rateFormatters = [
+    FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+    LengthLimitingTextInputFormatter(6),
+  ];
+  static final _tenureFormatters = [
+    FilteringTextInputFormatter.digitsOnly,
+    LengthLimitingTextInputFormatter(3),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -60,7 +70,7 @@ class LoanInputsPanel extends GetView<EmiController> {
             onChanged: controller.onAmountChanged,
             errorText: controller.amountError.value,
             prefixText: '₹ ',
-            inputFormatters: [IndianAmountInputFormatter()],
+            inputFormatters: _amountFormatters,
             sliderValue: controller.amountSliderPosition,
             min: 0,
             max: 1,
@@ -82,10 +92,7 @@ class LoanInputsPanel extends GetView<EmiController> {
             errorText: controller.rateError.value,
             suffixText: '%',
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
-              LengthLimitingTextInputFormatter(6),
-            ],
+            inputFormatters: _rateFormatters,
             sliderValue: controller.rate.value,
             min: LoanLimits.minRate,
             max: LoanLimits.maxRate,
@@ -106,16 +113,17 @@ class LoanInputsPanel extends GetView<EmiController> {
             onChanged: controller.onTenureChanged,
             errorText: controller.tenureError.value,
             suffixText: controller.isYears ? 'years' : 'months',
-            inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
-              LengthLimitingTextInputFormatter(3),
-            ],
+            inputFormatters: _tenureFormatters,
             sliderValue: controller.tenureSliderValue,
             min: controller.tenureMin,
             max: controller.tenureMax,
             onSliderChanged: controller.onTenureSlid,
-            minLabel: controller.isYears ? '1 yr' : '1 mo',
-            maxLabel: controller.isYears ? '30 yrs' : '360 mo',
+            minLabel: controller.isYears
+                ? '${LoanLimits.minTenureYears} yr'
+                : '${LoanLimits.minTenureMonths} mo',
+            maxLabel: controller.isYears
+                ? '${LoanLimits.maxTenureYears} yrs'
+                : '${LoanLimits.maxTenureMonths} mo',
             trailing: TenureUnitToggle(
               value: controller.tenureUnit.value,
               onChanged: controller.setTenureUnit,

@@ -54,6 +54,10 @@ class LoanInputField extends StatelessWidget {
       color: AppColors.textSecondary,
       fontWeight: FontWeight.w600,
     );
+    final boundStyle = theme.textTheme.labelSmall?.copyWith(
+      color: AppColors.textSecondary,
+      fontWeight: FontWeight.w500,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -111,14 +115,11 @@ class LoanInputField extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(minLabel, style: _boundStyle(theme)),
-            Text(maxLabel, style: _boundStyle(theme)),
+            Text(minLabel, style: boundStyle),
+            Text(maxLabel, style: boundStyle),
           ],
         ),
       ],
     );
   }
-
-  TextStyle? _boundStyle(ThemeData theme) => theme.textTheme.labelSmall
-      ?.copyWith(color: AppColors.textSecondary, fontWeight: FontWeight.w500);
 }

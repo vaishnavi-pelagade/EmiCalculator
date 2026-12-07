@@ -9,6 +9,8 @@ abstract final class AppFormatters {
     decimalDigits: 0,
   );
   static final NumberFormat _grouped = NumberFormat.decimalPattern('en_IN');
+  static final _nonNumeric = RegExp(r'[^0-9.]');
+  static final _trailingZeros = RegExp(r'\.?0+$');
 
   static String currency(num value) => _currency.format(value.round());
 
@@ -26,7 +28,7 @@ abstract final class AppFormatters {
 
   /// Removes grouping characters so user input can be parsed.
   static double? parseNumber(String raw) {
-    final cleaned = raw.replaceAll(RegExp(r'[^0-9.]'), '');
+    final cleaned = raw.replaceAll(_nonNumeric, '');
     if (cleaned.isEmpty) return null;
     return double.tryParse(cleaned);
   }
@@ -34,18 +36,20 @@ abstract final class AppFormatters {
   /// Trims trailing zeros: 8.50 -> 8.5, 12.0 -> 12.
   static String trimDecimal(double value, {int maxDigits = 2}) {
     final text = value.toStringAsFixed(maxDigits);
-    return text.contains('.') ? text.replaceFirst(RegExp(r'\.?0+$'), '') : text;
+    return text.contains('.') ? text.replaceFirst(_trailingZeros, '') : text;
   }
 }
 
 /// Formats the amount field with Indian grouping while the user types.
 class IndianAmountInputFormatter extends TextInputFormatter {
+  static final _nonDigit = RegExp(r'[^0-9]');
+
   @override
   TextEditingValue formatEditUpdate(
     TextEditingValue oldValue,
     TextEditingValue newValue,
   ) {
-    final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
+    final digits = newValue.text.replaceAll(_nonDigit, '');
     if (digits.isEmpty) return const TextEditingValue();
 
     // Cap length to avoid overflow from pasted garbage.

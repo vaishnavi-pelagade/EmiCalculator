@@ -44,4 +44,22 @@ void main() {
       expect(find.text('₹10,624'), findsOneWidget);
     });
   }
+
+  testWidgets('schedule stays expanded across an invalid input', (
+    tester,
+  ) async {
+    await pumpApp(tester, const Size(1280, 2400));
+
+    await tester.tap(find.text('Year-wise repayment schedule'));
+    await tester.pumpAndSettle();
+    expect(find.text('BALANCE'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('rateField')), '99');
+    await tester.pumpAndSettle();
+    expect(find.text('Year-wise repayment schedule'), findsNothing);
+
+    await tester.enterText(find.byKey(const Key('rateField')), '10');
+    await tester.pumpAndSettle();
+    expect(find.text('BALANCE'), findsOneWidget);
+  });
 }

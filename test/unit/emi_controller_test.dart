@@ -58,4 +58,19 @@ void main() {
     expect(c.tenureUnit.value, TenureUnit.years);
     expect(c.amountController.text, '5,00,000');
   });
+
+  test('slider ticks that snap to the same value do not recalculate', () {
+    c.onAmountSlid(EmiController.amountToSlider(1234567));
+    final first = c.result.value;
+    c.onAmountSlid(EmiController.amountToSlider(1240000)); // also 12,50,000
+    expect(c.result.value, same(first));
+
+    c.onAmountSlid(EmiController.amountToSlider(1500000));
+    expect(c.result.value, isNot(same(first)));
+  });
+
+  test('result carries the rate it was computed with', () {
+    c.onRateChanged('9.25');
+    expect(c.result.value!.annualRatePercent, 9.25);
+  });
 }

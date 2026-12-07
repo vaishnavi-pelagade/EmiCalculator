@@ -4,6 +4,8 @@ import 'formatters.dart';
 /// Pure validation functions. Each returns `null` when the input is valid,
 /// or a user-facing error message otherwise.
 abstract final class LoanValidators {
+  static final _rateFormat = RegExp(r'^\d*\.?\d{0,2}$');
+
   static String? amount(String raw) {
     if (raw.trim().isEmpty) return 'Loan amount is required';
     final value = AppFormatters.parseNumber(raw);
@@ -17,7 +19,7 @@ abstract final class LoanValidators {
 
   static String? rate(String raw) {
     if (raw.trim().isEmpty) return 'Interest rate is required';
-    if (!RegExp(r'^\d*\.?\d{0,2}$').hasMatch(raw.trim())) {
+    if (!_rateFormat.hasMatch(raw.trim())) {
       return 'Use up to 2 decimal places';
     }
     final value = double.tryParse(raw.trim());

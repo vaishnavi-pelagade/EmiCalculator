@@ -30,6 +30,7 @@ class EmiCalculatorService {
     final totalPayment = emi * n;
     return EmiResult(
       principal: principal,
+      annualRatePercent: annualRatePercent,
       monthlyEmi: emi,
       totalInterest: totalPayment - principal,
       totalPayment: totalPayment,

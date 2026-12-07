@@ -17,6 +17,7 @@ class AmortizationYear {
 class EmiResult {
   const EmiResult({
     required this.principal,
+    required this.annualRatePercent,
     required this.monthlyEmi,
     required this.totalInterest,
     required this.totalPayment,
@@ -25,6 +26,7 @@ class EmiResult {
   });
 
   final double principal;
+  final double annualRatePercent;
   final double monthlyEmi;
   final double totalInterest;
   final double totalPayment;

@@ -22,7 +22,7 @@ class EmiCalculatorCard extends StatelessWidget {
         border: Border.all(color: AppColors.border),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF1E1B4B).withValues(alpha: 0.06),
+            color: AppColors.panelEnd.withValues(alpha: 0.06),
             blurRadius: 40,
             offset: const Offset(0, 18),
           ),

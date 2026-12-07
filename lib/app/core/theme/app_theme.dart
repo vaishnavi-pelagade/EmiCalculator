@@ -4,7 +4,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 abstract final class AppTheme {
-  static ThemeData get light {
+  static final ThemeData light = _build();
+
+  static ThemeData _build() {
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(
@@ -31,7 +33,7 @@ abstract final class AppTheme {
       textTheme: textTheme,
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: const Color(0xFFF8FAFC),
+        fillColor: AppColors.surfaceMuted,
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 14,

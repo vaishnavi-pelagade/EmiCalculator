@@ -19,7 +19,7 @@ class TenureUnitToggle extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: const Color(0xFFF1F5F9),
+        color: AppColors.toggleTrack,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
