@@ -7,8 +7,7 @@ A loan EMI calculator built with **Flutter Web** and **GetX**. You enter the loa
   <img src="docs/mobile.png" width="24%" alt="Mobile view" />
 </p>
 
-**Live demo:** `https://<your-github-username>.github.io/emi_calculator/` · **Embed demo:** `https://<your-github-username>.github.io/emi_calculator/embed.html`
-(Replace `<your-github-username>` once GitHub Pages is enabled. See [Deployment](#deployment).)
+**Live demo:** https://vaishnavi-pelagade.github.io/EmiCalculator/ · **Embed demo:** https://vaishnavi-pelagade.github.io/EmiCalculator/embed.html
 
 ## Features
 
