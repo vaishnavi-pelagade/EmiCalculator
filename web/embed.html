@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMI Calculator – embed demo</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #fff; color: #0f172a; }
+    header, footer { padding: 24px; max-width: 960px; margin: 0 auto; }
+    footer { color: #64748b; font-size: 14px; }
+    emi-calculator {
+      display: block;
+      max-width: 1200px;
+      height: 960px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Any host website</h1>
+    <p>The calculator below is mounted into a <code>&lt;emi-calculator&gt;</code> element on this page.</p>
+  </header>
+
+  <emi-calculator></emi-calculator>
+
+  <footer>Host page content continues here.</footer>
+
+  <script>
+    customElements.define('emi-calculator', class extends HTMLElement {});
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
